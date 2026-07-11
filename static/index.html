@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#ffffff">
+    <title>VideoDL</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" x2="12" y1="15" y2="3"></line>
+      </symbol>
+      <symbol id="icon-folder-open" viewBox="0 0 24 24">
+        <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.66.9H18a2 2 0 0 1 2 2v2"></path>
+      </symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24">
+        <path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5"></path>
+        <path d="M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5"></path>
+      </symbol>
+      <symbol id="icon-link" viewBox="0 0 24 24">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+      </symbol>
+      <symbol id="icon-clipboard" viewBox="0 0 24 24">
+        <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+      </symbol>
+      <symbol id="icon-video" viewBox="0 0 24 24">
+        <path d="m16 13 5.22 3.14A.5.5 0 0 0 22 15.71V8.29a.5.5 0 0 0-.78-.43L16 11"></path>
+        <rect width="14" height="12" x="2" y="6" rx="2"></rect>
+      </symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </symbol>
+      <symbol id="icon-rotate" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+        <path d="M3 3v5h5"></path>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="M20 6 9 17l-5-5"></path>
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 7v5l3 2"></path>
+      </symbol>
+      <symbol id="icon-loader" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 1 1-6.22-8.56"></path>
+      </symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 8v4M12 16h.01"></path>
+      </symbol>
+      <symbol id="icon-file-down" viewBox="0 0 24 24">
+        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <path d="M12 18v-6M9 15l3 3 3-3"></path>
+      </symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6"></path>
+      </symbol>
+      <symbol id="icon-wifi-off" viewBox="0 0 24 24">
+        <path d="m2 2 20 20M8.5 8.5A13 13 0 0 1 21 8M5 12.55a8.9 8.9 0 0 1 3.5-2.05M8.53 16a5 5 0 0 1 6.95 0M12 20h.01M3 8a13 13 0 0 1 2.2-1.3"></path>
+      </symbol>
+    </svg>
+
+    <header class="app-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="VideoDL 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg><use href="#icon-download"></use></svg>
+          </span>
+          <span>VideoDL</span>
+        </a>
+        <div class="header-actions">
+          <span class="service-state" id="service-state">
+            <span class="service-dot" aria-hidden="true"></span>
+            <span>服务正常</span>
+          </span>
+          <button class="button button-secondary folder-button" id="open-folder" type="button">
+            <svg aria-hidden="true"><use href="#icon-folder-open"></use></svg>
+            <span>打开下载目录</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="connection-banner" id="connection-banner" role="alert" hidden>
+      <div>
+        <svg aria-hidden="true"><use href="#icon-wifi-off"></use></svg>
+        <span>无法连接下载服务，正在重试</span>
+      </div>
+      <button class="text-button" id="retry-connection" type="button">立即重试</button>
+    </div>
+
+    <main class="main-content">
+      <section class="composer-section" aria-labelledby="composer-title">
+        <form id="download-form" novalidate>
+          <div class="composer-heading">
+            <div>
+              <h1 id="composer-title">添加视频下载</h1>
+              <label for="url-input">视频链接</label>
+            </div>
+            <span class="input-count" id="input-count" aria-live="polite"></span>
+          </div>
+          <div class="composer-controls">
+            <div class="url-field">
+              <svg class="field-icon" aria-hidden="true"><use href="#icon-link"></use></svg>
+              <textarea
+                id="url-input"
+                name="urls"
+                rows="3"
+                maxlength="82000"
+                placeholder="https://"
+                spellcheck="false"
+                autocomplete="off"
+                aria-invalid="false"
+                aria-describedby="input-errors"
+              ></textarea>
+              <button class="paste-button" id="paste-button" type="button">
+                <svg aria-hidden="true"><use href="#icon-clipboard"></use></svg>
+                <span>粘贴</span>
+              </button>
+            </div>
+            <button class="button button-primary submit-button" id="submit-button" type="submit" disabled>
+              <svg aria-hidden="true"><use href="#icon-download"></use></svg>
+              <span>开始下载</span>
+            </button>
+          </div>
+          <div class="input-errors" id="input-errors" role="alert"></div>
+        </form>
+      </section>
+
+      <section class="tasks-section" aria-labelledby="tasks-title">
+        <div class="tasks-toolbar">
+          <div class="tasks-heading">
+            <h2 id="tasks-title">下载任务</h2>
+            <span class="task-summary" id="task-summary"></span>
+          </div>
+          <div class="toolbar-right">
+            <div class="filters" id="filters" role="group" aria-label="筛选下载任务">
+              <button class="filter-button is-active" type="button" aria-pressed="true" data-filter="all">全部 <span>0</span></button>
+              <button class="filter-button" type="button" aria-pressed="false" data-filter="active">进行中 <span>0</span></button>
+              <button class="filter-button" type="button" aria-pressed="false" data-filter="completed">已完成 <span>0</span></button>
+              <button class="filter-button" type="button" aria-pressed="false" data-filter="failed">失败 <span>0</span></button>
+            </div>
+            <span class="last-updated" id="last-updated"></span>
+            <button class="icon-button" id="refresh-button" type="button" aria-label="刷新任务" title="刷新任务">
+              <svg aria-hidden="true"><use href="#icon-refresh"></use></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="task-list-frame">
+          <div class="task-table-head" aria-hidden="true">
+            <span>视频</span>
+            <span>状态</span>
+            <span>文件</span>
+            <span>操作</span>
+          </div>
+          <div class="task-list" id="task-list" aria-busy="true">
+            <div class="skeleton-row"><i></i><div><b></b><small></small></div><b></b><b></b><b></b></div>
+            <div class="skeleton-row"><i></i><div><b></b><small></small></div><b></b><b></b><b></b></div>
+            <div class="skeleton-row"><i></i><div><b></b><small></small></div><b></b><b></b><b></b></div>
+            <div class="skeleton-row"><i></i><div><b></b><small></small></div><b></b><b></b><b></b></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
